@@ -62,6 +62,10 @@ def play_roulette(balance):
     round_number = 1
 
     while True:
+        if balance <= 0:
+            print("Je hebt geen saldo meer om mee te spelen.")
+            return balance
+
         show_roulette_options()
         choice = int(input("Kies je gok (0 om te stoppen): "))
 

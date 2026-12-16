@@ -35,18 +35,18 @@ def determine_rolls(round_number):
     return "ster", "ster", "ster"
 
 
-def determine_payout(rol1, rol2, rol3, bet):
+def determine_payout(roll1, roll2, roll3, bet):
     """
     Determine the payout for the three fruit machine rolls.
-    :param rol1:
-    :param rol2:
-    :param rol3:
+    :param roll1:
+    :param roll2:
+    :param roll3:
     :param bet:
     :return:
     """
-    if rol1 == rol2 == rol3:
+    if roll1 == roll2 == roll3:
         return bet * 3
-    if rol1 == rol2 or rol1 == rol3 or rol2 == rol3:
+    if roll1 == roll2 or roll1 == roll3 or roll2 == roll3:
         return bet
     return 0.0
 
@@ -59,24 +59,30 @@ def play_fruitmachine(balance):
     """
     round_number = 1
     while True:
-        print(f"\nCasino de Gouden Driehoek - fruitmachine")
+        if balance <= 0:
+            print("Je hebt geen saldo meer om mee te spelen.")
+            return balance
+
+        print("\nCasino de Gouden Driehoek - fruitmachine")
         print("-" * 35)
         print(f"Huidig saldo: € {balance:.2f}")
 
-        action = input("Druk op enter om te spelen of typ stop om terug te gaan: ").strip().lower()
+        action = input(
+            "Druk op enter om te spelen of typ stop om terug te gaan: ",
+        ).strip().lower()
         if action == "stop":
             return balance
 
         bet = ask_for_bet(balance)
         balance -= bet
-        rol1, rol2, rol3 = determine_rolls(round_number)
-        print(f"Rollen: {rol1} | {rol2} | {rol3}")
+        roll1, roll2, roll3 = determine_rolls(round_number)
+        print(f"Rollen: {roll1} | {roll2} | {roll3}")
 
-        payout = determine_payout(rol1, rol2, rol3, bet)
+        payout = determine_payout(roll1, roll2, roll3, bet)
 
         if payout > 0:
             balance += payout
-            if rol1 == rol2 == rol3:
+            if roll1 == roll2 == roll3:
                 print(f"Drie dezelfde! Je wint € {payout:.2f}")
             else:
                 print(f"Twee dezelfde! Je wint € {payout:.2f}")

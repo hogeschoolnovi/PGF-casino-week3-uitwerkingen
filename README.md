@@ -20,8 +20,8 @@ Je gaat de code van vorige week opsplitsen in functies. Maak onder andere de vol
 Daarnaast komen daar nog meer functies bij, zoals:
 - `show_main_menu()`
 - `show_games_menu()`
-- `play_fruitmachine(balance, salutation)`
-- `play_roulette(balance, salutation)`
+- `play_fruitmachine(balance)`
+- `play_roulette(balance)`
 - `show_balance(balance)`
 - `show_account(name, birthdate, salutation)`
 
@@ -58,7 +58,7 @@ De "spellen" optie van het hoofdmenu leidt tot een submenu met (voor nu) de volg
 Implementeer dit met een `if/elif/else` constructie of een `match` statement.
 
 Alle spellen staan geïmplementeerd in de `games` package en elk spel heeft zijn eigen play-functie. 
-Als de gebruiker voor fruitmachine kiest, roep je `play_fruitmachines(balance)` aan. Als de gebruiker voor roulette kiest, roep je `play_roulette(balance)` aan. Deze beide functies retourneren de nieuwe `balance` van de speler, zodat je de `balance` variabele kunt updaten.
+Als de gebruiker voor fruitmachine kiest, roep je `play_fruitmachine(balance)` aan. Als de gebruiker voor roulette kiest, roep je `play_roulette(balance)` aan. Deze beide functies retourneren de nieuwe `balance` van de speler, zodat je de `balance` variabele kunt updaten.
 
 ### saldo
 De saldo-optie laat de huidige `balance` van de gebruiker zien. Dit kan een simpele print zijn als `print(f"Huidig saldo: € {balance:.2f}")`, maar het staat wel in een eigen `show_balance`-functie. Optioneel kun je hier nog een introductieregel aan toevoegen die laat zien welke functie is aangeroepen.
@@ -179,8 +179,8 @@ Process finished with exit code 0
 4. Maak in de map `games/` aparte bestanden `fruitmachine.py` en `roulette.py`. 
 5. Refactor de code in `roulette.py`, zodat het gebruik maakt van functies. Je kunt de volgende functies maken:
    - `show_roulette_options()` - Hier print je de opties (rood, zwart, even, oneven) die de gebruiker kan kiezen. Gebruik de print statements zoals je die vorige week hebt gedefinieerd.
-   - `determine_win(choice, color, odd_even)` - Hier voer je het `if/elif` statement uit dat bepaald of de gebruiker gewonnen heeft of niet. Laat de functie `True` of `False` retourneren. In het `if`-statement zijn `choice`, `color` en `odd_even` de belangrijke variabelen, daarom geef je die als parameters mee aan de functie.
-   - `ask_for_bet(balance)` - In deze functie zet je de input en de validatie logica om de inzet van de gebruiker te bepalen. Zet alles in een `while True` loop. Wanneer de gebruiker een verkeerd nummer ingeeft (lager dan 0 of lager dan het saldo), dan mag de gebruiker het direct opnieuw proberen. Als de gebruiker wel een goede inzet (`stake`) invult, dan mag je die `stake` retourneren.
+   - `determine_win(choice, color, odd_even)` - Hier voer je het `if/elif` statement uit dat bepaalt of de gebruiker gewonnen heeft of niet. Laat de functie `True` of `False` retourneren. In het `if`-statement zijn `choice`, `color` en `odd_even` de belangrijke variabelen, daarom geef je die als parameters mee aan de functie.
+   - `ask_for_bet(balance)` - In deze functie zet je de input en de validatie logica om de inzet van de gebruiker te bepalen. Zet alles in een `while True` loop. Wanneer de gebruiker een verkeerd nummer ingeeft (0 of lager, of hoger dan het saldo), dan mag de gebruiker het direct opnieuw proberen. Als de gebruiker wel een goede inzet (`bet`) invult, dan mag je die `bet` retourneren.
    - `play_roulette(balance)` - Deze functie knoopt alles aan elkaar. Het bevat dezelfde logica als de roulette logica van vorige week, alleen zijn een paar onderdelen geëxtraheerd in helper functies. Vergeet ook niet om de `round_number` te definiëren vóór de while-loop. 
    - Aan het eind van de `play_roulette` functie, retourneer je de nieuwe `balance`.
 6. Implementeer in `fruitmachine.py` de fruitmachine functionaliteit als volgt:
@@ -190,19 +190,19 @@ Process finished with exit code 0
    - Print als eerst een korte welkomsttekst, waarin je laat zien welk spel gespeeld wordt en wat je huidige saldo is.
    - Vraag daarna of de speler het spel wil spelen of wil stoppen.
    - Als de speler wil stoppen, `return` je de huidige `balance`.
-   - Als de speler wil spelen, vraag je om diens inzet. Hiervoor kun je dezelfde `ask_bet` functie gebruiken als in het roulettespel. Merk op dat je nu twee keer `ask_bet` definieert en dat is niet `DRY`. Optioneel zou je nu een extra helper bestand kunnen maken waarin je `ask_for_bet` zet, zodat je die vanuit hier kunt aanroepen in zowel de fruitmachine, als de roulette.
-   - Haal de `stake` (inzet) van de `balance` (saldo) af.
+   - Als de speler wil spelen, vraag je om diens inzet. Hiervoor kun je dezelfde `ask_for_bet` functie gebruiken als in het roulettespel. Merk op dat je nu twee keer `ask_for_bet` definieert en dat is niet `DRY`. Optioneel zou je nu een extra helper bestand kunnen maken waarin je `ask_for_bet` zet, zodat je die vanuit hier kunt aanroepen in zowel de fruitmachine, als de roulette.
+   - Haal de `bet` (inzet) van de `balance` (saldo) af.
    - Zodra je de inzet hebt ontvangen, start je het spel. 
-   - Om het spel te spelen, moet je de waarde van elke rol bepalen. Schrijf dit in een eigen functie `determine_rolls(round_number)`. De opties kunnen zijn `citroen`, `kers` of `ster`. Er zijn maximaal 9 mogelijke combinaties, maar je hoeft ze niet alle 9 te gebruiken. Als je alle 9 opties uitwerkt, gebruik je `round_numer % 9` om je willekeurige waarde te bepalen. Stel je werkt 5 opties uit, dan gebruik je `round_number % 5`. Voor 5 opties zou je het volgende kunnen doen: 
+   - Om het spel te spelen, moet je de waarde van elke rol bepalen. Schrijf dit in een eigen functie `determine_rolls(round_number)`. De opties kunnen zijn `citroen`, `kers` of `ster`. Er zijn 27 mogelijke combinaties (3 x 3 x 3), maar je hoeft ze niet allemaal te gebruiken. Het getal achter de % is gelijk aan het aantal combinaties dat je uitwerkt. Werk je er bijvoorbeeld 5 uit, dan gebruik je round_number % 5. Voor 5 opties zou je het volgende kunnen doen:
      1. `return "kers", "citroen", "ster"`
      2. `return "kers", "kers", "kers"`
      3. `return "ster", "ster", "citroen"`
      4. `return "citroen", "kers", "ster"`
      5. `return "ster", "ster", "ster"`
   
-     Let op dat je drie strings retourneert. Je roept de functie dan ook als volgt aan: `rol1, rol2, rol3 = determine_rolls(round_number)`
+     Let op dat je drie strings retourneert. Je roept de functie dan ook als volgt aan: `roll1, roll2, roll3 = determine_rolls(round_number)`
    - Print de drie rollen die je hebt gedraaid.
-   - Bepaal of de gebruiker heeft gewonnen met een `determine_payout(rol1, rol2, rol3, inzet)` functie. Als alle rollen hetzelfde zijn, krijgt de gebruiker drie keer de inzet terug. Als twee van de drie rollen gelijk zijn, krijgt de gebruiker één keer de inzet terug. Retourneer deze waarde en sla deze op in een `payout` variabele.
+   - Bepaal of de gebruiker heeft gewonnen met een `determine_payout(roll1, roll2, roll3, bet)` functie. Als alle rollen hetzelfde zijn, krijgt de gebruiker drie keer de inzet terug. Als twee van de drie rollen gelijk zijn, krijgt de gebruiker één keer de inzet terug. Retourneer deze waarde en sla deze op in een `payout` variabele.
    - Als de `payout` groter is dan 0, tel je deze waarde bij de `balance` op en laat je de gebruiker weten wat deze heeft gewonnen. Optioneel kun je de gebruiker ook nog laten weten of het drie-op-een-rij was of slechts twee. Als de `payout` 0 (of minder) is, dan laat je de gebruiker weten dat deze verloren heeft.
    - Als laatste stap print je het huidige saldo en verhoog je `round_numer` met 1.
 7. Roep vanuit het hoofdmenu de spellen aan als de speler dat spel in het `spellen` menu kiest. Gebruik hiervoor een `if`/`else` statement of een `match` statement. 
@@ -211,4 +211,4 @@ Process finished with exit code 0
 
 ## Bonus
 1. Zorg dat alle functies goede, duidelijke docstrings hebben.
-2. Zorg dat `total_cost` als constante in de applicatie staat en vanuit daar gebruikt wordt. 
+2. Zorg dat `total_cost` als constante in de applicatie staat en vanuit daar gebruikt wordt.
